@@ -1,0 +1,36 @@
+{
+  "name": "expo-device-release",
+  "version": "1.0.0",
+  "description": "Release builds of an Expo app, installed on a phone connected to your computer by cable or Wi-Fi, with your usual phone first.",
+  "type": "module",
+  "bin": {
+    "expo-device-release": "bin/cli.mjs"
+  },
+  "files": [
+    "bin",
+    "lib"
+  ],
+  "scripts": {
+    "prepublishOnly": "node scripts/check-release.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "expo",
+    "react-native",
+    "ios",
+    "android",
+    "release",
+    "device",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/julienwidmer/expo-device-release.git"
+  },
+  "bugs": "https://github.com/julienwidmer/expo-device-release/issues",
+  "homepage": "https://github.com/julienwidmer/expo-device-release#readme",
+  "author": "Julien Widmer",
+  "license": "MIT"
+}
