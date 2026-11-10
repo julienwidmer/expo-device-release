@@ -31,8 +31,16 @@ All three files are needed: `choose-device.mjs` is the "which phone?" question b
 npm run ios:release
 ```
 
+**5. Optional: name your usual phone.** With several phones connected, the script lists them and Enter picks number 1. To make your own phone number 1, add a `config` entry to the project's `package.json`, with any part of its name:
+```json
+"config": {
+  "releaseDevice": "James"
+}
+```
+Any device whose name **contains** that text goes to the top, marked ★, whatever the case or accents: "James" matches "James' phone", "Android of James", "iphone of James" and "james iphone". For one run only: `RELEASE_DEVICE=James npm run ios:release`.
+
 ## Good to know
 - **Extra options go to Expo:** `npm run ios:release -- --no-bundler`.
-- **Which phone it picks:** a phone on a cable first, then one over the network (Wi-Fi debugging), then, on Android, an emulator.
+- **Which phone it picks:** your named phone first (step 5), then a phone on a cable, then one over the network (Wi-Fi debugging), then, on Android, an emulator. With one phone connected it doesn't ask.
 - **`adb` not found:** set `ANDROID_HOME` to your Android SDK folder. The default `~/Library/Android/sdk` is found without it.
 - **"No iPhone found":** unlock the phone, accept "Trust", and check Developer Mode. The error message says the same.
